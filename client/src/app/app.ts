@@ -19,9 +19,8 @@ export class App {
     { name: 'Noah', age: 20 }
   ];
   message: MessageModel | null = null;
-
   receiveMessage(msg: MessageModel){
     this.message = msg;
-    console.log(this.message);
+    console.log(msg);
   }
 }

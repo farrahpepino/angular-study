@@ -11,14 +11,12 @@ import { MessageModel } from '../../Models/MessageModel';
 export class Child {
   @Input() name = "";
   @Input() people: { name: string; age: number }[] = [];
-
   @Output() messageEvent = new EventEmitter<MessageModel>();
   sendMessage(){
-    const message = {
+    const message: MessageModel = {
       sender: "Child",
       receiver: "Parent",
       content: "Hello from child!"
-
     }
     this.messageEvent.emit(message);
   }

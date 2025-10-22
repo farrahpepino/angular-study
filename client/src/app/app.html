@@ -1,9 +1,6 @@
-<app-child [name]="currentName" [people]="personArray"
-(messageEvent)="receiveMessage($event)">
-</app-child>
-
+<app-child [name]="currentName" [people]="personArray" (messageEvent)="receiveMessage($event)"></app-child>
 <div *ngIf="message">
-  <p>Sender: {{ message.sender }}</p>
-  <p>Receiver: {{ message.receiver }}</p>
-  <p>Content: {{ message.content }}</p>
+  Sender: {{message.sender}}
+  Receiver: {{message.receiver}}
+  Content: {{message.content}}
 </div>
