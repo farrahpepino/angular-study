@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Name } from '../Components/name/name';
+import { Child } from '../Components/child/child';
+import { MessageModel } from '../Models/MessageModel';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Name],
+  imports: [RouterOutlet, Child, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -16,4 +18,10 @@ export class App {
     { name: 'Liam', age: 25 },
     { name: 'Noah', age: 20 }
   ];
+  message: MessageModel | null = null;
+
+  receiveMessage(msg: MessageModel){
+    this.message = msg;
+    console.log(this.message);
+  }
 }
